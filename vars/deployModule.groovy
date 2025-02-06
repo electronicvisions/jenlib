@@ -25,7 +25,7 @@ import java.text.SimpleDateFormat
  * @return Deployed module name
  */
 String call(Map<String, String> options = [:]) {
-	String container = jesh(returnStdout: true, script: "echo \$SINGULARITY_CONTAINER").trim()
+	String container = jesh(returnStdout: true, script: "echo \${APPTAINER_CONTAINER}").trim()
 	if (container == "") {
 		throw new IllegalStateException("Module deployment only works in the container.")
 	}

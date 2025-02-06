@@ -353,16 +353,16 @@ void testJesh() {
 			// Basic functionality
 			assert (jesh(script: "hostname", returnStdout: true) == sh(script: "hostname", returnStdout: true))
 
-			// Must not be inside singularity
+			// Must not be inside apptainer
 			String shellEnv = jesh(script: "env", returnStdout: true)
-			assert (!shellEnv.contains("SINGULARITY_CONTAINER"))
+			assert (!shellEnv.contains("APPTAINER_CONTAINER"))
 
 			// Mandatory arguments have to be there
 			assertBuildResult("FAILURE") {
 				jesh(returnStdout: true)
 			}
 
-			// For Singularity tests, see stage 'inSingularityTest'
+			// For Apptainer tests, see stage 'inSingularityTest'
 		}
 	}
 }
@@ -539,14 +539,14 @@ void testInSingularity() {
 			runOnSlave(label: "apptainer") {
 				// jesh-shell steps are executed in containers
 				String containerEnv = jesh(script: "env", returnStdout: true)
-				assert (containerEnv.contains("SINGULARITY_CONTAINER"))
+				assert (containerEnv.contains("APPTAINER_CONTAINER"))
 			}
 		}
 
 		runOnSlave(label: "apptainer") {
 			// Clearing the environment works
 			String shellEnv = jesh(script: "env", returnStdout: true)
-			assert (!shellEnv.contains("SINGULARITY_CONTAINER"))
+			assert (!shellEnv.contains("APPTAINER_CONTAINER"))
 
 			// Other commands still work
 			inSingularity {
@@ -564,17 +564,17 @@ void testInSingularity() {
 				assert (shOutput == jeshOutput): "sh: $shOutput != jesh: $jeshOutput"
 			}
 
-			// Nested singularity calls, only available for the F9 installation
+			// Nested apptainer calls, only available for the F9 installation
 			if (!isAsicJenkins()) {
 				// App shall not be propagated
 				inSingularity(app: "dls") {
 					inSingularity() {
-						jesh("env | grep -E '(APPTAINER|SINGULARITY)_APPNAME=\$'")
+						jesh("env | grep -E 'APPTAINER_APPNAME=\$'")
 					}
 				}
 
 				// Environment modifications are passed to the nested container
-				withEnv(["SINGULARITYENV_PREPEND_PATH=foobar"]) {
+				withEnv(["APPTAINERENV_PREPEND_PATH=foobar"]) {
 					inSingularity(app: "dls") {
 						inSingularity() {
 							jesh("env | grep '^PATH=foobar'")

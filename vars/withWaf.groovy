@@ -25,7 +25,8 @@ def call(Closure content) {
 		waf = new Waf(this, false)
 		waf.build()
 	}
-	withEnv(["PATH+WAF=${waf.path}", "SINGULARITYENV_PREPEND_PATH+WAF=${waf.path}"]) {
+	withEnv(["PATH+WAF=${waf.path}",
+	         "APPTAINERENV_PREPEND_PATH+WAF=${waf.path}"]) {
 		if (!inParallelBranch()) {
 			// If we are in the sequential branch, it's OK to enable the waf cache.
 			// We do not enable the cache in parallel branches, because other parallel branches may not

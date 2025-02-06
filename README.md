@@ -10,9 +10,9 @@ Have a look at [JenkinsIO/shared-libraries](https://jenkins.io/doc/book/pipeline
 *Jenlib* implements a variety of helpers and pre-defined pipelines.
 Notable features include:
 
-* **Singularity Container Support**  
-  [Singularity Containers](https://www.sylabs.io/singularity) may be used transparently within a given section of the build.
-  All shell steps (use `jesh` instead of `sh`) will be executed within singularity:
+* **Apptainer Container Support**  
+  [Apptainer Containers](https://apptainer.org) may be used transparently within a given section of the build.
+  All shell steps (use `jesh` instead of `sh`) will be executed within apptainer:
   ```groovy
   inSingularity {
       jesh("env")

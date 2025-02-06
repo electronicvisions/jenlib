@@ -24,7 +24,7 @@ Intended usage:
 
 <p>
 The content of a source folder and a associated named new modulefile is deployed to specified locations.
-The singularity container name is placed in the help message of the module.
+The apptainer container name is placed in the help message of the module.
 </p>
 
 <p>

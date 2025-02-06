@@ -45,7 +45,7 @@ void call(Map options = [:], Closure content) {
 		throw new IllegalArgumentException("ccacheNoHashDir has to be boolean.")
 	}
 
-	withEnv(["SINGULARITYENV_PREPEND_PATH+OLDPATH=$ccachePath",
+	withEnv(["APPTAINERENV_PREPEND_PATH+OLDPATH=$ccachePath",
 	         "PATH+OLDPATH=$ccachePath",
 	         "CCACHE_DIR=$ccacheDir",
 	         "CCACHE_NODEBUG=true",

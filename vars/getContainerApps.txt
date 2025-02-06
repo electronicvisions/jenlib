@@ -1,5 +1,5 @@
 <p>
-    Create a list of all apps available for a given singularity container.
+    Create a list of all apps available for a given apptainer container.
 </p>
 
 <p>
