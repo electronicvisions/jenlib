@@ -33,12 +33,12 @@ set dir_lib64dir   \${module_basedir}/lib64
 set dir_python     \${module_basedir}/${PYTHON_LIB_PATH}
 
 # set environment variables for existing directories
-if { ! [system test -d \${dir_bindir}   ] } { prepend-path PATH                                   \${dir_bindir}   }
-if { ! [system test -d \${dir_bindir}   ] } { prepend-path SINGULARITYENV_PREPEND_PATH            \${dir_bindir}   }
-if { ! [system test -d \${dir_libdir}   ] } { prepend-path LD_LIBRARY_PATH                        \${dir_libdir}   }
-if { ! [system test -d \${dir_lib64dir} ] } { prepend-path LD_LIBRARY_PATH                        \${dir_lib64dir} }
-if { ! [system test -d \${dir_libdir}   ] } { prepend-path SINGULARITYENV_LD_LIBRARY_PATH         \${dir_libdir}   }
-if { ! [system test -d \${dir_lib64dir} ] } { prepend-path SINGULARITYENV_LD_LIBRARY_PATH         \${dir_lib64dir} }
-if { ! [system test -d \${dir_libdir}   ] } { prepend-path PYTHONPATH                             \${dir_libdir}   }
-if { ! [system test -d \${dir_lib64dir} ] } { prepend-path PYTHONPATH                             \${dir_lib64dir} }
-if { ! [system test -d \${dir_python}   ] } { prepend-path PYTHONPATH                             \${dir_python}   }
+if { [file isdirectory \${dir_bindir}   ] } { prepend-path PATH                                   \${dir_bindir}   }
+if { [file isdirectory \${dir_bindir}   ] } { prepend-path SINGULARITYENV_PREPEND_PATH            \${dir_bindir}   }
+if { [file isdirectory \${dir_libdir}   ] } { prepend-path LD_LIBRARY_PATH                        \${dir_libdir}   }
+if { [file isdirectory \${dir_lib64dir} ] } { prepend-path LD_LIBRARY_PATH                        \${dir_lib64dir} }
+if { [file isdirectory \${dir_libdir}   ] } { prepend-path SINGULARITYENV_LD_LIBRARY_PATH         \${dir_libdir}   }
+if { [file isdirectory \${dir_lib64dir} ] } { prepend-path SINGULARITYENV_LD_LIBRARY_PATH         \${dir_lib64dir} }
+if { [file isdirectory \${dir_libdir}   ] } { prepend-path PYTHONPATH                             \${dir_libdir}   }
+if { [file isdirectory \${dir_lib64dir} ] } { prepend-path PYTHONPATH                             \${dir_lib64dir} }
+if { [file isdirectory \${dir_python}   ] } { prepend-path PYTHONPATH                             \${dir_python}   }
