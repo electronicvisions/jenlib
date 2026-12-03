@@ -83,7 +83,7 @@ private Map<String, Integer> startQuiggeldy() {
 
 	// Wait until the server is up by checking if the assigned port is used.
 	timeout(time: 1, unit: "MINUTES") {
-		while (jesh(script: "nc -z localhost ${port}", returnStatus: true)) {
+		while (jesh(script: "timeout 2 bash -c '</dev/tcp/localhost/${port}' 2>/dev/null", returnStatus: true)) {
 			sleep(10)
 		}
 	}

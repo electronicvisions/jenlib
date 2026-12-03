@@ -1456,7 +1456,7 @@ void testWithQuiggeldy(){
 			withEnv(["HXCOMM_ENABLE_ZERO_MOCK=1"]) {
 				withQuiggeldy(){
 					assert jesh(
-						script: "nc -z $QUIGGELDY_IP $QUIGGELDY_PORT",
+						script: "timeout 2 bash -c '</dev/tcp/$QUIGGELDY_IP/$QUIGGELDY_PORT' 2>/dev/null",
 						returnStatus: true
 					) == 0
 
