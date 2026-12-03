@@ -43,6 +43,8 @@ def call(Map<String, String> containerOptions = [:], Closure content) {
 
 	// Parent app shall not be propagated in nested apptainer calls
 	prefixCommands.add('unset APPTAINER_APPNAME')
+	// Parent PYTHONHOME shall not be propagated in nested apptainer calls
+	prefixCommands.add('unset PYTHONHOME')
 
 	// APPTAINER_ENV environment modifiers shall be kept inside the container to allow for nested calls
 	prefixCommands.add('for param in "${!APPTAINERENV_@}"; do export "APPTAINERENV_$param"="${!param}"; done')
