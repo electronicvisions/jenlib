@@ -69,7 +69,7 @@ private Map<String, Integer> startQuiggeldy() {
 	Integer pid = null
 	String hostname = null
 	inSingularity(containerOptions) {
-		withModules(modules: ["localdir"]) {
+		withModules(modules: ["localdir"], purge: true) {
 			pid = jesh(
 				script: "quiggeldy --listen-port ${port} " +
 				"--no-munge --no-allocate-license " +

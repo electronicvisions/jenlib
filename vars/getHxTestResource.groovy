@@ -92,7 +92,7 @@ if __name__ == '__main__':
 		writeFile(file: tempFilePath, text: hwdbQuery)
 		inSingularity(app: "dls-core",
 		              image: "/containers/stable/latest") {
-			withModules(modules: ["hwdb_bss2"]) {
+			withModules(modules: ["hwdb_bss2"], purge: true) {
 				jesh(script: "python ${tempFilePath}", returnStdout: true)
 						.trim()
 						.split("\n")
