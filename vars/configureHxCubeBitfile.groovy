@@ -26,7 +26,11 @@ void call(Map<String, Object> options = [:]) {
 	dir(toolsXilinxTop) {
 		inSingularity(image: getDefaultAsicContainerPath(),
 		              app: "visionary-asic") {
-			withModules(modules: ["xilinx/2020.1"]) {
+
+			// purge previous modules, so that if localdir was already loaded
+			// this call overwrites it. Also defends against
+			// another version of the xilinx module being loaded already
+			withModules(modules: ["xilinx/2020.1"], purge: true) {
 				withWaf {
 					wafSetup(projects: ["tools-xilinx"])
 					jesh("waf configure")
